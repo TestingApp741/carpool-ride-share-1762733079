@@ -1,0 +1,295 @@
+<header style="background:#004d99;color:#fff;padding:1rem;text-align:center;font-family:Arial,sans-serif;">
+  <h1>Carpool App Smoke Test</h1>
+  <p style="margin:0.25rem 0 0;font-weight:400;font-size:1rem;">UI & Server Rendering Validation</p>
+</header>
+
+<main style="max-width:480px;margin:2rem auto;padding:1rem;font-family:Arial,sans-serif;color:#222;">
+  <section aria-labelledby="auth-section" style="margin-bottom:2rem;">
+    <h2 id="auth-section" style="font-size:1.25rem;border-bottom:2px solid #004d99;padding-bottom:0.25rem;">User Authentication</h2>
+    <form id="auth-form" aria-describedby="auth-status" novalidate style="display:flex;flex-direction:column;gap:0.75rem;">
+      <label for="email-input">Email address</label>
+      <input type="email" id="email-input" name="email" autocomplete="email" required aria-required="true" placeholder="user@example.com" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      
+      <label for="password-input">Password</label>
+      <input type="password" id="password-input" name="password" autocomplete="current-password" required aria-required="true" placeholder="••••••••" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      
+      <button type="submit" style="background:#004d99;color:#fff;border:none;padding:0.75rem;font-size:1rem;border-radius:4px;cursor:pointer;transition:background 0.3s;">Log In</button>
+    </form>
+    <p id="auth-status" role="alert" aria-live="polite" style="margin-top:0.5rem;min-height:1.25rem;color:#d9534f;"></p>
+  </section>
+
+  <section aria-labelledby="ride-section" style="margin-bottom:2rem;">
+    <h2 id="ride-section" style="font-size:1.25rem;border-bottom:2px solid #004d99;padding-bottom:0.25rem;">Ride Creation & Search</h2>
+    <form id="ride-form" aria-describedby="ride-status" novalidate style="display:flex;flex-direction:column;gap:0.75rem;">
+      <label for="origin-input">Origin</label>
+      <input type="text" id="origin-input" name="origin" required aria-required="true" placeholder="City or address" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      
+      <label for="destination-input">Destination</label>
+      <input type="text" id="destination-input" name="destination" required aria-required="true" placeholder="City or address" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      
+      <label for="date-input">Date</label>
+      <input type="date" id="date-input" name="date" required aria-required="true" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      
+      <label for="time-input">Time</label>
+      <input type="time" id="time-input" name="time" required aria-required="true" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      
+      <label for="seats-input">Available Seats</label>
+      <input type="number" id="seats-input" name="seats" min="1" max="10" value="1" required aria-required="true" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      
+      <label for="price-input">Price (optional)</label>
+      <input type="number" id="price-input" name="price" min="0" step="0.01" placeholder="0.00" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      
+      <button type="submit" style="background:#004d99;color:#fff;border:none;padding:0.75rem;font-size:1rem;border-radius:4px;cursor:pointer;transition:background 0.3s;">Create Ride</button>
+    </form>
+    <p id="ride-status" role="alert" aria-live="polite" style="margin-top:0.5rem;min-height:1.25rem;color:#28a745;"></p>
+  </section>
+
+  <section aria-labelledby="booking-section" style="margin-bottom:2rem;">
+    <h2 id="booking-section" style="font-size:1.25rem;border-bottom:2px solid #004d99;padding-bottom:0.25rem;">Booking & Matching</h2>
+    <button id="simulate-booking-btn" type="button" style="background:#007bff;color:#fff;border:none;padding:0.75rem;font-size:1rem;border-radius:4px;cursor:pointer;transition:background 0.3s;">Simulate Booking Request</button>
+    <p id="booking-status" role="alert" aria-live="polite" style="margin-top:0.5rem;min-height:1.25rem;color:#17a2b8;"></p>
+  </section>
+
+  <section aria-labelledby="location-section" style="margin-bottom:2rem;">
+    <h2 id="location-section" style="font-size:1.25rem;border-bottom:2px solid #004d99;padding-bottom:0.25rem;">Real-time Location & Tracking</h2>
+    <div id="location-display" aria-live="polite" style="background:#f0f8ff;border:1px solid #004d99;padding:1rem;border-radius:4px;font-size:1rem;min-height:3rem;display:flex;align-items:center;justify-content:center;color:#004d99;">
+      Location not available
+    </div>
+    <button id="start-tracking-btn" type="button" style="margin-top:0.75rem;background:#28a745;color:#fff;border:none;padding:0.75rem;font-size:1rem;border-radius:4px;cursor:pointer;transition:background 0.3s;">Start Tracking</button>
+    <button id="stop-tracking-btn" type="button" disabled style="margin-top:0.5rem;background:#dc3545;color:#fff;border:none;padding:0.75rem;font-size:1rem;border-radius:4px;cursor:not-allowed;opacity:0.6;transition:background 0.3s;">Stop Tracking</button>
+  </section>
+
+  <section aria-labelledby="messaging-section" style="margin-bottom:2rem;">
+    <h2 id="messaging-section" style="font-size:1.25rem;border-bottom:2px solid #004d99;padding-bottom:0.25rem;">In-app Messaging</h2>
+    <div id="messages" aria-live="polite" style="border:1px solid #ccc;border-radius:4px;padding:0.5rem;min-height:6rem;max-height:150px;overflow-y:auto;background:#fafafa;font-size:0.9rem;"></div>
+    <form id="message-form" style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+      <input type="text" id="message-input" aria-label="Type your message" placeholder="Type a message..." autocomplete="off" required style="flex-grow:1;padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+      <button type="submit" style="background:#004d99;color:#fff;border:none;padding:0.5rem 1rem;font-size:1rem;border-radius:4px;cursor:pointer;transition:background 0.3s;">Send</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="rating-section" style="margin-bottom:2rem;">
+    <h2 id="rating-section" style="font-size:1.25rem;border-bottom:2px solid #004d99;padding-bottom:0.25rem;">Ratings & Reviews</h2>
+    <form id="rating-form" aria-describedby="rating-status" novalidate style="display:flex;flex-direction:column;gap:0.75rem;max-width:320px;">
+      <label for="rating-input">Rate your ride (1 to 5 stars)</label>
+      <select id="rating-input" name="rating" required aria-required="true" style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+        <option value="" disabled selected>Select rating</option>
+        <option value="1">1 ★</option>
+        <option value="2">2 ★★</option>
+        <option value="3">3 ★★★</option>
+        <option value="4">4 ★★★★</option>
+        <option value="5">5 ★★★★★</option>
+      </select>
+      
+      <label for="review-input">Write a review (optional)</label>
+      <textarea id="review-input" name="review" rows="3" placeholder="Share your experience..." style="padding:0.5rem;border:1px solid #ccc;border-radius:4px;font-size:1rem;resize:vertical;"></textarea>
+      
+      <button type="submit" style="background:#004d99;color:#fff;border:none;padding:0.75rem;font-size:1rem;border-radius:4px;cursor:pointer;transition:background 0.3s;">Submit Review</button>
+    </form>
+    <p id="rating-status" role="alert" aria-live="polite" style="margin-top:0.5rem;min-height:1.25rem;color:#28a745;"></p>
+  </section>
+</main>
+
+<footer style="text-align:center;padding:1rem;font-family:Arial,sans-serif;font-size:0.875rem;color:#666;border-top:1px solid #ccc;">
+  &copy; 2024 Carpool App Smoke Test - All rights reserved
+</footer>
+
+<style>
+  button:hover:not(:disabled) {
+    background-color: #003366 !important;
+  }
+  button:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 2px;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #004d99;
+    outline: none;
+    box-shadow: 0 0 3px 1px #004d99;
+  }
+</style>
+
+<script>
+  (() => {
+    'use strict';
+
+    // Authentication form handling
+    const authForm = document.getElementById('auth-form');
+    const authStatus = document.getElementById('auth-status');
+
+    authForm.addEventListener('submit', e => {
+      e.preventDefault();
+      authStatus.textContent = '';
+      const email = authForm.email.value.trim();
+      const password = authForm.password.value;
+
+      if (!email || !password) {
+        authStatus.textContent = 'Please enter both email and password.';
+        return;
+      }
+      // Simulate server validation delay
+      authStatus.style.color = '#004d99';
+      authStatus.textContent = 'Logging in...';
+
+      setTimeout(() => {
+        // Simple email format check
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!emailValid) {
+          authStatus.style.color = '#d9534f';
+          authStatus.textContent = 'Invalid email format.';
+          return;
+        }
+        // Simulate success
+        authStatus.style.color = '#28a745';
+        authStatus.textContent = `Logged in as ${email}`;
+        authForm.reset();
+      }, 1000);
+    });
+
+    // Ride creation form handling
+    const rideForm = document.getElementById('ride-form');
+    const rideStatus = document.getElementById('ride-status');
+
+    rideForm.addEventListener('submit', e => {
+      e.preventDefault();
+      rideStatus.textContent = '';
+      const origin = rideForm.origin.value.trim();
+      const destination = rideForm.destination.value.trim();
+      const date = rideForm.date.value;
+      const time = rideForm.time.value;
+      const seats = parseInt(rideForm.seats.value, 10);
+      const price = rideForm.price.value.trim();
+
+      if (!origin || !destination || !date || !time || isNaN(seats) || seats < 1) {
+        rideStatus.style.color = '#d9534f';
+        rideStatus.textContent = 'Please fill in all required fields correctly.';
+        return;
+      }
+
+      rideStatus.style.color = '#004d99';
+      rideStatus.textContent = 'Creating ride offer...';
+
+      setTimeout(() => {
+        // Simulate ride creation success
+        rideStatus.style.color = '#28a745';
+        rideStatus.textContent = `Ride from ${origin} to ${destination} on ${date} at ${time} created with ${seats} seat(s).${price ? ' Price: $' + price : ''}`;
+        rideForm.reset();
+      }, 1000);
+    });
+
+    // Booking simulation
+    const bookingBtn = document.getElementById('simulate-booking-btn');
+    const bookingStatus = document.getElementById('booking-status');
+
+    bookingBtn.addEventListener('click', () => {
+      bookingStatus.style.color = '#004d99';
+      bookingStatus.textContent = 'Sending booking request...';
+
+      setTimeout(() => {
+        // Randomly approve or reject
+        const approved = Math.random() > 0.3;
+        if (approved) {
+          bookingStatus.style.color = '#28a745';
+          bookingStatus.textContent = 'Booking approved by driver.';
+        } else {
+          bookingStatus.style.color = '#d9534f';
+          bookingStatus.textContent = 'Booking rejected by driver.';
+        }
+      }, 1500);
+    });
+
+    // Real-time location tracking simulation
+    const locationDisplay = document.getElementById('location-display');
+    const startTrackingBtn = document.getElementById('start-tracking-btn');
+    const stopTrackingBtn = document.getElementById('stop-tracking-btn');
+
+    let trackingInterval = null;
+    let currentLat = 37.7749; // San Francisco approx
+    let currentLng = -122.4194;
+
+    function updateLocation() {
+      // Simulate small random movement
+      currentLat += (Math.random() - 0.5) * 0.001;
+      currentLng += (Math.random() - 0.5) * 0.001;
+      locationDisplay.textContent = `Lat: ${currentLat.toFixed(5)}, Lng: ${currentLng.toFixed(5)}`;
+    }
+
+    startTrackingBtn.addEventListener('click', () => {
+      if (trackingInterval) return;
+      locationDisplay.textContent = 'Acquiring location...';
+      startTrackingBtn.disabled = true;
+      stopTrackingBtn.disabled = false;
+
+      // Simulate delay to get location
+      setTimeout(() => {
+        updateLocation();
+        trackingInterval = setInterval(updateLocation, 2000);
+      }, 1000);
+    });
+
+    stopTrackingBtn.addEventListener('click', () => {
+      if (!trackingInterval) return;
+      clearInterval(trackingInterval);
+      trackingInterval = null;
+      locationDisplay.textContent = 'Location tracking stopped.';
+      startTrackingBtn.disabled = false;
+      stopTrackingBtn.disabled = true;
+    });
+
+    // In-app messaging simulation
+    const messagesContainer = document.getElementById('messages');
+    const messageForm = document.getElementById('message-form');
+    const messageInput = document.getElementById('message-input');
+
+    function appendMessage(text, fromUser = true) {
+      const msg = document.createElement('div');
+      msg.textContent = text;
+      msg.style.padding = '0.25rem 0.5rem';
+      msg.style.marginBottom = '0.25rem';
+      msg.style.borderRadius = '4px';
+      msg.style.maxWidth = '80%';
+      msg.style.wordWrap = 'break-word';
+      msg.style.backgroundColor = fromUser ? '#d1e7dd' : '#f8d7da';
+      msg.style.color = fromUser ? '#0f5132' : '#842029';
+      msg.style.alignSelf = fromUser ? 'flex-end' : 'flex-start';
+      messagesContainer.appendChild(msg);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    messageForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text) return;
+      appendMessage(text, true);
+      messageInput.value = '';
+      // Simulate driver reply
+      setTimeout(() => {
+        appendMessage('Driver: Message received.', false);
+      }, 1200);
+    });
+
+    // Ratings & reviews form handling
+    const ratingForm = document.getElementById('rating-form');
+    const ratingStatus = document.getElementById('rating-status');
+
+    ratingForm.addEventListener('submit', e => {
+      e.preventDefault();
+      ratingStatus.textContent = '';
+      const rating = ratingForm.rating.value;
+      if (!rating) {
+        ratingStatus.style.color = '#d9534f';
+        ratingStatus.textContent = 'Please select a rating.';
+        return;
+      }
+      ratingStatus.style.color = '#004d99';
+      ratingStatus.textContent = 'Submitting review...';
+
+      setTimeout(() => {
+        ratingStatus.style.color = '#28a745';
+        ratingStatus.textContent = `Thank you for rating ${rating} star(s)!`;
+        ratingForm.reset();
+      }, 1000);
+    });
+
+  })();
+</script>
